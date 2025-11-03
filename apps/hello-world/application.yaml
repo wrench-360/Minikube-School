@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: hello-world
+  namespace: argocd  # Assurez-vous que c'est le namespace où ArgoCD est installé
+spec:
+  project: appli  # Nom du projet ArgoCD auquel l'application appartient
+  source:
+    repoURL: 'https://gitlab.com/sebastien.ribiere.cesi/maalsi-helm.git'  # Remplacez par l'URL de votre dépôt Git
+    targetRevision: HEAD  # Branche ou tag à utiliser, par exemple 'main' ou un tag spécifique
+    path: hello-world  # Chemin vers le chart Helm dans le dépôt
+    helm:
+      valueFiles:
+        - values.yaml  # Fichier de valeurs Helm à utiliser
+  destination:
+    server: 'https://kubernetes.default.svc'  # Serveur Kubernetes par défaut
+    namespace: argo-hello-world  # Namespace où l'application sera déployée
+  syncPolicy:
+    automated:
+      prune: true  # Supprime les ressources non suivies
+      selfHeal: true  # Corrige les dérives automatiquement
+    syncOptions:
+      - CreateNamespace=true
