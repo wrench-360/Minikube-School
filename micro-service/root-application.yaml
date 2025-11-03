@@ -1,0 +1,17 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: micro-services-root
+  namespace: argocd
+spec:
+  project: micro-services
+  source:
+    repoURL: https://gitlab.com/sebastien.ribiere.cesi/maalsi-argo.git
+    path: micro-service/apps
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true 

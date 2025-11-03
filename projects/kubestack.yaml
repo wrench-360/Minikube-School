@@ -1,0 +1,25 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: kubestack
+  namespace: argocd  # Assurez-vous que c'est le namespace où ArgoCD est installé
+spec:
+  description: Projet ArgoCD pour les applications systeme
+  sourceRepos:
+    - '*'  # Autorise tous les dépôts sources, vous pouvez restreindre à des dépôts spécifiques
+  destinations:
+    - namespace: argocd  # Namespace où les applications seront déployées
+      server: https://kubernetes.default.svc  # Serveur Kubernetes par défaut
+  clusterResourceWhitelist:
+    - group: '*'
+      kind: '*'
+  namespaceResourceBlacklist:
+    - group: '*'
+      kind: 'Event'
+  roles:
+    - name: developer
+      description: Accès en lecture pour les développeurs
+      policies:
+        - p, proj:hello-world:developer, applications, get, hello-world/*, allow
+      groups:
+        - developers

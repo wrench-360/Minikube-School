@@ -1,0 +1,35 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: micro-services
+  namespace: argocd  # Assurez-vous que c'est le namespace où ArgoCD est installé
+spec:
+  description: Projet ArgoCD pour l'application micro-services
+  sourceRepos:
+    - '*'  # Autorise tous les dépôts sources, vous pouvez restreindre à des dépôts spécifiques
+  destinations:
+    - namespace: argo-micro-services
+      server: https://kubernetes.default.svc
+    - namespace: orders
+      server: https://kubernetes.default.svc
+    - namespace: users
+      server: https://kubernetes.default.svc
+    - namespace: products
+      server: https://kubernetes.default.svc
+    - namespace: rabbitmq
+      server: https://kubernetes.default.svc
+    - namespace: argocd
+      server: https://kubernetes.default.svc
+  clusterResourceWhitelist:
+    - group: '*'
+      kind: '*'
+  namespaceResourceBlacklist:
+    - group: '*'
+      kind: 'Event'
+  roles:
+    - name: developer
+      description: Accès en lecture pour les développeurs
+      policies:
+        - p, proj:hello-world:developer, applications, get, hello-world/*, allow
+      groups:
+        - developers
